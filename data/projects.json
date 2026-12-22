@@ -1,349 +1,128 @@
 {
   "projects": [
     {
-      "title": "CallDojo",
-      "badge": "",
-      "description": "Voice role-play trainer for loan agents: talk to, and interrupt, an AI borrower in English, Hinglish or Tanglish, then get a scorecard. About 1.5 s to first audio; the scorer caught 7/7 misquoted rates and fees.",
+      "title": "HP SmartStore – AI Experience Layer",
+      "badge": "HP Inc",
+      "description": "Enterprise AI layer for HP's eCommerce storefront enabling natural-language product discovery and support. Architected with Next.js 15, FastAPI, Pinecone hybrid vector search, LangChain RAG over 5,000+ technical manuals (~95% accuracy), Amazon Bedrock inference, and Vercel AI SDK streaming under 200 ms TTFT.",
       "tags": [
+        "Next.js 15",
+        "TypeScript",
         "FastAPI",
-        "WebSockets",
-        "Groq Whisper",
-        "Edge-TTS"
-      ],
-      "theme": "amber",
-      "icon": "mic",
-      "repo": "https://github.com/sarvesh-raam/calldojo",
-      "demo": "https://calldojo.onrender.com",
-      "demoLabel": "Live Demo",
-      "video": "https://drive.google.com/file/d/1-hEmO5fhhHWwHhXwAcqHx-mJpJoq1-3h/view?usp=sharing",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "ARIA Agent",
-      "badge": "",
-      "description": "Autonomous Risk Intelligence Agent: fuses financial-filing anomaly scoring with 30-day news risk into a 0–100 composite score. A hallucination guard drops any figure not in the filing; live SSE progress and PDF audit reports.",
-      "tags": [
-        "RAG",
-        "ChromaDB",
-        "Groq gpt-oss-120b",
-        "FastAPI",
-        "Next.js 15"
-      ],
-      "theme": "red",
-      "icon": "layers",
-      "repo": "https://github.com/sarvesh-raam/ARIA",
-      "demo": "https://aria-intelligence.vercel.app",
-      "demoLabel": "Live Demo",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "Explainable AI Research",
-      "badge": "",
-      "description": "Post-hoc XAI framework (SHAP, LIME) for clinical risk models on UCI Heart Disease: Random Forest reached 83.61% accuracy and 96.97% recall; feature rankings held 0.94 Spearman correlation under σ = 0.20 noise.",
-      "tags": [
-        "XAI",
-        "SHAP / LIME",
-        "scikit-learn",
-        "XGBoost",
-        "Flask"
-      ],
-      "theme": "green",
-      "icon": "info",
-      "repo": "https://github.com/sarvesh-raam/explainable.ai",
-      "demo": "https://explainable-ai-nr7p.onrender.com",
-      "demoLabel": "Live Demo",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "FinPilot",
-      "badge": "1st Prize",
-      "description": "PENTATHON 3.0 winner. Real-time transaction streaming, receipt parsing with line-item extraction and price-anomaly detection, PDF reports; sub-120 ms live UI updates.",
-      "tags": [
-        "Vue 3 PWA",
-        "FastAPI",
-        "WebSockets",
-        "Groq Vision"
-      ],
-      "theme": "violet",
-      "icon": "dollar",
-      "repo": "https://github.com/sarvesh-raam/FinPilot",
-      "demo": "https://fin-pilot-flax.vercel.app/auth",
-      "demoLabel": "Live Demo",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "Trust Flow",
-      "badge": "Final Round",
-      "description": "Customs compliance agent built by a team of 3 (I owned the pipeline and backend): a 13-node LangGraph pipeline with human-in-the-loop review, bounding-box document provenance, a US/UAE YAML rule engine and live USITC HTS classification.",
-      "tags": [
-        "LangGraph",
-        "Docling",
-        "FastAPI",
-        "Groq gpt-oss-120b"
-      ],
-      "theme": "navy",
-      "icon": "shield",
-      "repo": "https://github.com/sarvesh-raam/trust-flow",
-      "demo": "",
-      "demoLabel": "Live Demo",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "PulseOps",
-      "badge": "",
-      "description": "Self-healing e-commerce backend with its own Postgres-only job queue (SKIP LOCKED claiming, lock-token fencing, DLQ with replay). Confirmed orders queue their email through a transactional outbox: with the job API and a worker killed mid-run, 10,942 orders still produced exactly 10,942 jobs. Prometheus, Grafana, Loki, Jaeger and a chaos console that kills pods and measures recovery.",
-      "tags": [
-        "FastAPI",
-        "PostgreSQL 16",
-        "Microservices",
-        "Kubernetes",
-        "Prometheus"
-      ],
-      "theme": "slate",
-      "icon": "server",
-      "repo": "https://github.com/sarvesh-raam/pulseops",
-      "demo": "https://sarveshraam-pulse-job-scheduler.hf.space",
-      "demoLabel": "Live Demo (job queue)",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "PackAssist Demo",
-      "badge": "",
-      "description": "Interactive showcase of 3D bin-packing and spatial layout engine for automotive trunk optimization. Features client-side greedy packing and live 3D orbital inspection.",
-      "tags": [
-        "Three.js",
-        "React Three Fiber",
-        "FastAPI",
-        "Firebase"
-      ],
-      "theme": "wine",
-      "icon": "box",
-      "repo": "https://github.com/sarvesh-raam/packassist-demo",
-      "demo": "https://packassist-demo.web.app",
-      "demoLabel": "Live Demo",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "FlappyMind",
-      "badge": "",
-      "description": "Deep RL agent trained with PPO on flappy-bird-gymnasium using a 180-ray LIDAR observation space. Deployed in-browser via Pygbag/Wasm with a high score of 451 pipes.",
-      "tags": [
-        "PyTorch",
-        "Stable-Baselines3",
-        "Pygame",
-        "WebAssembly"
-      ],
-      "theme": "forest",
-      "icon": "gamepad",
-      "repo": "https://github.com/sarvesh-raam/flappymind",
-      "demo": "https://sarvesh-raam.itch.io/flappyai",
-      "demoLabel": "Play Game",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "Image Captioning",
-      "badge": "",
-      "description": "Frozen CLIP ViT-B/16 backbone with a Transformer head and 6-layer decoder, trained on MS COCO with cross-entropy then SCST: BLEU-4 40.7 and CIDEr 135.4 on the 5,000-image Karpathy test split, with per-word attention heatmaps.",
-      "tags": [
-        "PyTorch",
-        "CLIP ViT-B/16",
-        "Transformers",
-        "SCST",
-        "FastAPI"
-      ],
-      "theme": "indigo",
-      "icon": "image",
-      "repo": "https://github.com/sarvesh-raam/image-captioning.nlp",
-      "demo": "https://image-captioning-nlp.vercel.app",
-      "demoLabel": "Live Demo",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "title": "Translator App",
-      "badge": "",
-      "description": "Text and image translation across 40 languages using the DeepL API, with in-browser Tesseract.js OCR for photos and browser text-to-speech output.",
-      "tags": [
-        "Next.js",
-        "DeepL API",
-        "Tesseract.js OCR",
-        "TTS"
+        "Pinecone",
+        "LangChain",
+        "AWS Bedrock",
+        "Vercel AI SDK",
+        "GraphQL (Apollo)"
       ],
       "theme": "sky",
-      "icon": "translate",
-      "repo": "https://github.com/sarvesh-raam/translator-app",
-      "demo": "https://sarvesh-translator.vercel.app",
-      "demoLabel": "Live Demo",
+      "icon": "layers",
+      "repo": "",
+      "demo": "https://www.hp.com/in-en/shop/",
+      "demoLabel": "Visit Storefront",
       "featured": true,
       "visible": true
     },
     {
-      "title": "EchoCrypt",
-      "badge": "",
+      "title": "HP DQ Governance Workbench",
+      "badge": "Agentic AI",
+      "description": "Production AI & agentic data-quality governance platform combining real-time DQ monitoring with Hybrid RAG (Pinecone + BM25 + cross-encoder reranking), stateful LangGraph multi-agent RCA (~45% lower MTTT), HITL daily reports (GPT-4o / Bedrock), RAGAS CI evals, LangSmith observability, Bedrock Guardrails, and Redis semantic caching (~35% faster, ~30% cheaper).",
+      "tags": [
+        "LangGraph",
+        "Hybrid RAG",
+        "OpenAI GPT-4o",
+        "AWS Bedrock",
+        "RAGAS",
+        "LangSmith",
+        "Redis",
+        "Docker",
+        "Next.js 15"
+      ],
       "theme": "navy",
       "icon": "shield",
-      "description": "End-to-end encrypted chat where the server only stores ciphertext: ECDH + AES-256-GCM per-message keys, ECDSA-signed messages, zero-knowledge accounts and WebAuthn passkeys. Two API instances behind nginx with Redis Pub/Sub; p50 delivery ≈ 9 ms.",
-      "tags": [
-        "Web Crypto",
-        "Socket.io",
-        "MongoDB",
-        "Redis",
-        "WebAuthn"
-      ],
-      "repo": "https://github.com/sarvesh-raam/echo-crypt",
-      "demo": "https://echocrypt.onrender.com",
-      "demoLabel": "Live Demo",
+      "repo": "",
+      "demo": "https://www.hpdaas.com/",
+      "demoLabel": "Platform Overview",
       "featured": true,
       "visible": true
     },
     {
-      "title": "SnapURL",
-      "badge": "",
-      "theme": "red",
-      "icon": "layers",
-      "description": "URL shortener with exactly-once click analytics over Redis Streams (consumer groups + XAUTOCLAIM crash recovery) and privacy-preserving unique-visitor counts. k6: ~2,080 req/s redirects, p99 34.6 ms, 0 failures. Self-hosted on Oracle Cloud.",
+      "title": "Caterpillar – GenAI Knowledge Base & Commerce",
+      "badge": "Enterprise",
+      "description": "Machinery troubleshooting RAG knowledge base (LangChain + OpenAI) with citation-based hallucination control cutting support resolution time by 40%, paired with high-scale commerce modules handling 500+ line-item orders and 1.5s faster cart latency. Deployed via Docker on AWS Lambda with Jenkins CI/CD.",
       "tags": [
+        "Python",
         "FastAPI",
-        "PostgreSQL 16",
-        "Redis Streams",
-        "React",
-        "k6"
+        "LangChain",
+        "OpenAI",
+        "React.js",
+        "AWS Lambda",
+        "Docker",
+        "Jenkins"
       ],
-      "repo": "https://github.com/sarvesh-raam/snap-url",
-      "demo": "https://snapurl.duckdns.org",
-      "demoLabel": "Live Demo",
+      "theme": "amber",
+      "icon": "server",
+      "repo": "",
+      "demo": "https://parts.cat.com/en/catcorp",
+      "demoLabel": "Visit Platform",
       "featured": true,
       "visible": true
     },
     {
-      "title": "CodeSynq",
-      "badge": "",
-      "theme": "indigo",
-      "icon": "layers",
-      "description": "Real-time collaborative code editor with a hand-written Operational Transformation engine (compose, transform, 3-state client), cursor presence, multi-file rooms and in-room code execution in 30+ languages. OT fuzz-tested for convergence.",
+      "title": "Code Sentry – Automated Code Review Agent",
+      "badge": "Fine-Tuned LLM",
+      "description": "Autonomous CI/CD AI agent that reviews every GitHub pull request for React performance bottlenecks and security flaws. Powered by a fine-tuned Llama 3 model integrated directly into GitHub Actions workflows.",
       "tags": [
-        "Node.js",
-        "Socket.IO",
-        "React",
-        "Monaco Editor"
+        "Llama 3 (Fine-Tuned)",
+        "Python",
+        "GitHub Actions",
+        "AI Agents",
+        "CI/CD"
       ],
-      "repo": "https://github.com/sarvesh-raam/codesynq",
-      "demo": "https://codesynq-8177.onrender.com",
-      "demoLabel": "Live Demo",
+      "theme": "violet",
+      "icon": "shield",
+      "repo": "https://github.com/SuryaNesanuru",
+      "demo": "",
+      "demoLabel": "GitHub Profile",
       "featured": true,
       "visible": true
     },
     {
-      "title": "ResuMatch",
-      "badge": "",
+      "title": "Bed Bath & Beyond – eCommerce Platform",
+      "badge": "Retail Scale",
+      "description": "High-traffic US retail eCommerce platform featuring responsive React.js UI built from Figma, scalable checkout & quick-order flows, Elasticsearch faceted search & sorting, React memoization/lazy-loading optimizations, and a CLIP multimodal visual search prototype for image-based furniture discovery.",
+      "tags": [
+        "React.js",
+        "JavaScript (ES6+)",
+        "Elasticsearch",
+        "CLIP (Multimodal AI)",
+        "Jest",
+        "Figma"
+      ],
+      "theme": "indigo",
+      "icon": "box",
+      "repo": "",
+      "demo": "https://www.bedbathandbeyond.com/",
+      "demoLabel": "Visit Storefront",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "title": "Employee Productivity Analytics Dashboard",
+      "badge": "Data Viz",
+      "description": "Interactive analytics dashboard built at Advanced Infoscan Pvt Ltd using React.js and D3.js backed by Python services to visualize workforce productivity metrics and operational trends.",
+      "tags": [
+        "React.js",
+        "D3.js",
+        "Data Visualization",
+        "Python"
+      ],
       "theme": "green",
       "icon": "info",
-      "description": "Resume vs job-description gap analyzer: splits a posting into weighted requirements and matches each to its best resume line with MiniLM embeddings, so every score comes with evidence. No LLM; 45-pair labelled eval against 3 baselines.",
-      "tags": [
-        "FastAPI",
-        "MiniLM / ONNX",
-        "PyMuPDF",
-        "React / TS"
-      ],
-      "repo": "https://github.com/sarvesh-raam/resumatch",
-      "demo": "https://resumatch-hx00.onrender.com",
-      "demoLabel": "Live Demo",
+      "repo": "https://github.com/SuryaNesanuru",
+      "demo": "",
+      "demoLabel": "View GitHub",
       "featured": true,
       "visible": true
-    },
-    {
-      "title": "Self-Pruning Neural Network",
-      "badge": "",
-      "description": "Learnable sigmoid-gate pruning layer with an L1 gate penalty, trained on CIFAR-10; ~56% test accuracy across three sparsity penalties.",
-      "tags": [
-        "PyTorch",
-        "CIFAR-10",
-        "Pruning"
-      ],
-      "theme": "slate",
-      "icon": "layers",
-      "repo": "https://github.com/sarvesh-raam/self-pruning-neural-network",
-      "demo": "https://sarveshraam-self-pruning-neural-network.static.hf.space/index.html",
-      "demoLabel": "Live Demo",
-      "featured": false,
-      "visible": true
-    },
-    {
-      "title": "translator.nlp",
-      "badge": "",
-      "description": "English→Hindi neural machine translation: GRU Seq2Seq with Bahdanau attention, trained on ~118K IITB sentence pairs, with D3.js attention heatmaps.",
-      "tags": [
-        "TensorFlow",
-        "Keras",
-        "FastAPI",
-        "D3.js"
-      ],
-      "theme": "slate",
-      "icon": "layers",
-      "repo": "https://github.com/sarvesh-raam/translator.nlp",
-      "demo": "https://translator-nlp.onrender.com",
-      "demoLabel": "Live Demo",
-      "featured": false,
-      "visible": true
-    },
-    {
-      "title": "Scholarship & Financial Aid Portal",
-      "badge": "",
-      "description": "DBMS course project (team of 2, project lead): admin and student roles, eligibility checks, document upload and finance reporting.",
-      "tags": [
-        "Flask",
-        "SQLAlchemy",
-        "SQLite"
-      ],
-      "theme": "slate",
-      "icon": "layers",
-      "repo": "https://github.com/sarvesh-raam/scholarship-portal",
-      "demo": "https://sarveshraam.pythonanywhere.com",
-      "demoLabel": "Live Demo",
-      "featured": false,
-      "visible": true
-    },
-    {
-      "title": "BroLift",
-      "badge": "",
-      "description": "College carpooling app: ride search, seat requests, fare split, live fuel-price scraping and ride chat. Built solo in 2-week sprints.",
-      "tags": [
-        "Flask",
-        "PostgreSQL",
-        "Render"
-      ],
-      "theme": "slate",
-      "icon": "layers",
-      "repo": "https://github.com/sarvesh-raam/BroLift",
-      "demo": "https://brolift.onrender.com",
-      "demoLabel": "Live Demo",
-      "featured": false,
-      "visible": true
-    },
-    {
-      "title": "PulseAPI",
-      "badge": "",
-      "description": "Notification priority queue on a custom MinHeap and a knapsack-based vehicle maintenance scheduler, with a shared logging middleware package.",
-      "tags": [
-        "Node.js",
-        "Express",
-        "TypeScript"
-      ],
-      "theme": "slate",
-      "icon": "layers",
-      "repo": "https://github.com/sarvesh-raam/RA2311047010177",
-      "demo": "",
-      "demoLabel": "Live Demo",
-      "featured": false,
-      "visible": false
     }
   ]
 }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <rect width="400" height="400" fill="url(#glow)"/>
+  <g opacity="0.16" stroke="#e2e8f0" stroke-width="1" fill="none">
+    <circle cx="200" cy="200" r="142"/>
+    <circle cx="200" cy="200" r="172" stroke-dasharray="6 8"/>
+    <path d="M58 200 H92 M308 200 H342 M200 58 V92 M200 308 V342"/>
+  </g>
+  <circle cx="200" cy="200" r="128" fill="#0b1120" fill-opacity="0.55" stroke="url(#ring)" stroke-width="3"/>
+  <text x="200" y="218" text-anchor="middle" font-family="Poppins, Inter, Segoe UI, sans-serif" font-size="112" font-weight="700" letter-spacing="-4" fill="#f8fafc">SN</text>
+  <text x="200" y="266" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="16" font-weight="500" letter-spacing="4" fill="#7dd3fc">AI ENGINEER</text>
+</svg>

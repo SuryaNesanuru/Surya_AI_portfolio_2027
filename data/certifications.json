@@ -1,164 +1,130 @@
 {
   "certifications": [
     {
-      "title": "Agentforce Specialist",
-      "titleUrl": "https://trailheadacademy.salesforce.com/certificate/exam-agentforce-specialist---AI-201",
-      "issuer": "Salesforce",
+      "title": "AWS Certified Generative AI Developer – Professional (AIP-C01)",
+      "titleUrl": "https://aws.amazon.com/certification/",
+      "issuer": "Amazon Web Services",
       "type": "Professional Certification",
       "ribbon": "CERTIFIED",
-      "theme": "sf",
-      "logo": "assets/salesforce-logo-sm.png",
+      "theme": "aws",
+      "logo": "",
       "meta": [
-        {
-          "label": "Issued By",
-          "value": "Salesforce"
-        },
-        {
-          "label": "Date",
-          "value": "December 2025"
-        },
-        {
-          "label": "Credential ID",
-          "value": "#7293422"
-        }
+        { "label": "Issued By", "value": "Amazon Web Services" },
+        { "label": "Exam Code", "value": "AIP-C01" },
+        { "label": "Level", "value": "Professional" }
       ],
-      "tags": [
-        "AI Agents",
-        "Salesforce",
-        "Agentforce"
-      ],
-      "primaryLabel": "View Certificate",
-      "primaryUrl": "assets/certificate-agentforce.pdf",
-      "verifyUrl": "https://sforce.co/verifycerts",
+      "tags": ["AWS Bedrock", "Generative AI", "LLMOps", "RAG"],
+      "primaryLabel": "Credential Info",
+      "primaryUrl": "https://aws.amazon.com/certification/",
+      "verifyUrl": "",
       "visible": true
     },
     {
-      "title": "SAP Generative AI Developer",
-      "titleUrl": "https://www.credly.com/badges/be7b4274-4050-4ae4-8a75-9980f78f52e0",
-      "issuer": "SAP",
-      "type": "Professional Certification",
+      "title": "AWS Certified Machine Learning Engineer – Associate (MLA-C01)",
+      "titleUrl": "https://aws.amazon.com/certification/",
+      "issuer": "Amazon Web Services",
+      "type": "Associate Certification",
       "ribbon": "CERTIFIED",
-      "theme": "sap",
-      "logo": "assets/SAP_2011_logo.svg.png",
+      "theme": "aws",
+      "logo": "",
       "meta": [
-        {
-          "label": "Issued By",
-          "value": "SAP"
-        },
-        {
-          "label": "Date",
-          "value": "March 2026"
-        },
-        {
-          "label": "Credential ID",
-          "value": "#be7b4274"
-        }
+        { "label": "Issued By", "value": "Amazon Web Services" },
+        { "label": "Exam Code", "value": "MLA-C01" },
+        { "label": "Level", "value": "Associate" }
       ],
-      "tags": [
-        "Generative AI",
-        "SAP Business Technology Platform",
-        "AI Development"
-      ],
-      "primaryLabel": "View Certificate",
-      "primaryUrl": "assets/SAP2024Certification20260319-31-hd50w5.pdf",
-      "verifyUrl": "https://www.credly.com/badges/be7b4274-4050-4ae4-8a75-9980f78f52e0",
+      "tags": ["Machine Learning", "AWS", "ML Pipelines", "Deployment"],
+      "primaryLabel": "Credential Info",
+      "primaryUrl": "https://aws.amazon.com/certification/",
+      "verifyUrl": "",
       "visible": true
     },
     {
-      "title": "Data Analytics Essentials",
-      "titleUrl": "https://www.netacad.com/courses/data-analytics-essentials?courseLang=en-US",
-      "issuer": "Cisco Networking Academy",
-      "type": "Professional Credential",
+      "title": "IBM RAG and Agentic AI Professional Certificate",
+      "titleUrl": "https://www.ibm.com/training/",
+      "issuer": "IBM",
+      "type": "Professional Certificate",
+      "ribbon": "CERTIFIED",
+      "theme": "ibm",
+      "logo": "",
+      "meta": [
+        { "label": "Issued By", "value": "IBM" },
+        { "label": "Focus", "value": "RAG & Agentic AI" }
+      ],
+      "tags": ["RAG", "AI Agents", "Agentic Workflows", "LangChain"],
+      "primaryLabel": "Program Info",
+      "primaryUrl": "https://www.ibm.com/training/",
+      "verifyUrl": "",
+      "visible": true
+    },
+    {
+      "title": "Claude Foundations Certified",
+      "titleUrl": "https://www.anthropic.com/",
+      "issuer": "Anthropic",
+      "type": "Certification",
+      "ribbon": "CERTIFIED",
+      "theme": "anthropic",
+      "logo": "",
+      "meta": [
+        { "label": "Issued By", "value": "Anthropic" },
+        { "label": "Focus", "value": "Claude & Prompting" }
+      ],
+      "tags": ["Claude", "LLMs", "Prompt Engineering", "AI Safety"],
+      "primaryLabel": "Issuer Info",
+      "primaryUrl": "https://www.anthropic.com/",
+      "verifyUrl": "",
+      "visible": true
+    },
+    {
+      "title": "Generative AI with Large Language Models",
+      "titleUrl": "https://www.deeplearning.ai/",
+      "issuer": "DeepLearning.AI",
+      "type": "Specialization Certificate",
       "ribbon": "VERIFIED",
-      "theme": "cisco",
+      "theme": "dlai",
       "logo": "",
       "meta": [
-        {
-          "label": "Issued By",
-          "value": "Cisco"
-        },
-        {
-          "label": "Date",
-          "value": "July 2026"
-        },
-        {
-          "label": "Credential ID",
-          "value": "#d75d0436"
-        }
+        { "label": "Issued By", "value": "DeepLearning.AI" },
+        { "label": "Focus", "value": "LLMs & Fine-Tuning" }
       ],
-      "tags": [
-        "Data Analytics",
-        "Data Cleaning",
-        "SQL & Python",
-        "Cisco"
-      ],
-      "primaryLabel": "View Certificate",
-      "primaryUrl": "assets/certificates/cisco-data-analytics-essentials.pdf",
-      "verifyUrl": "https://www.credly.com/badges/02f0522f-68b3-4f4a-8128-bf2ee7c042ea",
+      "tags": ["LLMs", "Transformers", "Fine-Tuning", "RLHF"],
+      "primaryLabel": "Issuer Info",
+      "primaryUrl": "https://www.deeplearning.ai/",
+      "verifyUrl": "",
       "visible": true
     },
     {
-      "title": "Introduction to Modern AI",
-      "titleUrl": "https://www.netacad.com/courses/introduction-to-modern-ai?courseLang=en-US",
-      "issuer": "Cisco Networking Academy",
-      "type": "Professional Credential",
+      "title": "Open Source NLP Specialist",
+      "titleUrl": "https://huggingface.co/",
+      "issuer": "Hugging Face",
+      "type": "Specialist Credential",
       "ribbon": "VERIFIED",
-      "theme": "cisco",
+      "theme": "hf",
       "logo": "",
       "meta": [
-        {
-          "label": "Issued By",
-          "value": "Cisco"
-        },
-        {
-          "label": "Date",
-          "value": "July 2026"
-        },
-        {
-          "label": "Credential ID",
-          "value": "#610f60b1"
-        }
+        { "label": "Issued By", "value": "Hugging Face" },
+        { "label": "Focus", "value": "Open Source NLP" }
       ],
-      "tags": [
-        "Modern AI",
-        "Machine Learning",
-        "Neural Networks",
-        "Cisco"
-      ],
-      "primaryLabel": "View Certificate",
-      "primaryUrl": "assets/certificates/cisco-intro-modern-ai.pdf",
-      "verifyUrl": "https://www.credly.com/badges/41825653-ab2d-4a5a-87a2-8debc2e7b2d9",
+      "tags": ["NLP", "Transformers", "Embeddings", "Open Source AI"],
+      "primaryLabel": "Issuer Info",
+      "primaryUrl": "https://huggingface.co/",
+      "verifyUrl": "",
       "visible": true
     },
     {
-      "title": "ISC2 Candidate Status",
-      "titleUrl": "",
-      "issuer": "ISC2",
-      "type": "Candidate Designation",
-      "ribbon": "ACTIVE",
-      "theme": "isc2",
+      "title": "Front-End Developer Professional Certificate",
+      "titleUrl": "https://www.meta.com/",
+      "issuer": "Meta",
+      "type": "Professional Certificate",
+      "ribbon": "CERTIFIED",
+      "theme": "meta",
       "logo": "",
       "meta": [
-        {
-          "label": "Issued By",
-          "value": "ISC2"
-        },
-        {
-          "label": "Validity",
-          "value": "Dec 2025 – Dec 2026"
-        },
-        {
-          "label": "Program",
-          "value": "Global Security"
-        }
+        { "label": "Issued By", "value": "Meta" },
+        { "label": "Focus", "value": "React & Frontend" }
       ],
-      "tags": [
-        "Cybersecurity",
-        "Information Security",
-        "ISC2 Community"
-      ],
-      "primaryLabel": "Learn More",
-      "primaryUrl": "https://www.isc2.org/",
+      "tags": ["React.js", "JavaScript (ES6+)", "HTML5 / CSS3", "UI Engineering"],
+      "primaryLabel": "Issuer Info",
+      "primaryUrl": "https://www.meta.com/",
       "verifyUrl": "",
       "visible": true
     }

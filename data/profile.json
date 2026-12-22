@@ -1,47 +1,46 @@
 {
-  "name": "Sarvesh Raam T K",
-  "role": "AI Engineer",
+  "name": "Surya Vara Prasad N",
+  "role": "Full-Stack AI Engineer",
+  "headline": "Full-Stack AI Engineer · Gen & Agentic AI, Python, React.js",
+  "location": "Bengaluru, India",
+  "experienceYears": "5.2+",
   "status": "open to opportunities",
-  "cgpa": "8.24",
-  "cardDegree": "B.Tech AI (SRM) + BS DS (IITM)",
-  "srm": {
-    "degree": "B.Tech · AI",
-    "name": "SRM University",
-    "years": "2023–2027"
+  "cgpa": "5.2 Yrs",
+  "cardDegree": "B.Tech CE · JNTU Anantapur",
+  "edu": {
+    "degree": "B.Tech · CE",
+    "name": "JNTU Anantapur",
+    "detail": "Jawaharlal Nehru Technological University"
   },
-  "iitm": {
-    "degree": "BS · Data Science",
-    "name": "IIT Madras",
-    "level": "Foundation Level",
-    "status": "In Progress"
+  "coursework": {
+    "badge": "Self-Taught Mastery",
+    "name": "CS, DSA & Deep Learning",
+    "detail": "Advanced Computer Science & AI Foundations"
   },
-  "about": "B.Tech student in Artificial Intelligence at SRM University, also pursuing BS Data Science at IIT Madras. I specialize in building Agentic AI systems, Automated RAG pipelines, and high-performance industrial simulations. With internships at Renault Nissan, Double Devs, and Tube Products of India, I bridge the gap between complex AI research and practical industrial applications. My approach: understand the problem deeply, build autonomous agentic solutions, and ensure transparency through Explainable AI. Always curious, always building.",
+  "about": "Results-driven Full-Stack AI Engineer with 5.2 years of experience building Generative AI applications, enterprise RAG systems, AI agents, and high-performance web platforms for global enterprises including HP, Caterpillar, and Bed Bath & Beyond. Strong expertise in React.js, Next.js, TypeScript, Python, FastAPI, LangChain, LlamaIndex, OpenAI GPT-4, AWS Bedrock, and vector databases (Pinecone, Milvus). Career progression from frontend engineering on large-scale eCommerce, to full-stack development with Python backend services and REST APIs, to leading AI architecture for an enterprise storefront. Experienced in RAG pipelines, hybrid vector search, LLM streaming interfaces, AI product agents, and GraphQL/REST integrations that take LLM capabilities from prototype to production, with a focus on accuracy, low latency, hallucination control, and user experience.",
   "contact": {
-    "email": "sarveshraam5@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/sarveshraam/",
-    "github": "https://github.com/sarvesh-raam",
-    "resume": "assets/Sarvesh Raam T K Resume.pdf",
-    "sponsor": "https://github.com/sponsors/sarvesh-raam"
+    "email": "suryavaraprasad.dev@gmail.com",
+    "phone": "+917013273710",
+    "phoneDisplay": "+91 70132 73710",
+    "linkedin": "https://www.linkedin.com/in/surya-nesanuru/",
+    "github": "https://github.com/SuryaNesanuru",
+    "leetcode": "https://leetcode.com/u/SuryaNesanuru/",
+    "resume": "resume.html"
   },
-  "assistantUrl": "https://ask-sarvesh.sarvesh-raam.workers.dev",
+  "assistantUrl": "",
   "typing": [
-    "Agentic AI Systems",
-    "RAG Pipelines",
-    "Explainable AI",
-    "Real-time Web Apps"
+    "Generative & Agentic AI Systems",
+    "Enterprise RAG Pipelines",
+    "LLM Streaming Interfaces",
+    "Full-Stack Web Platforms"
   ],
   "cardSkills": [
-    "LangGraph",
-    "RAG Systems",
-    "Explainable AI",
-    "Python",
-    "Deep Learning"
+    "LangChain & LangGraph",
+    "RAG & Hybrid Search",
+    "OpenAI GPT-4 / Bedrock",
+    "Python & FastAPI",
+    "Next.js 15 & React.js",
+    "Pinecone & Milvus"
   ],
-  "leetcodeHandle": "sarveshraam",
-  "leetcodeFallback": {
-    "total": 206,
-    "easy": 5,
-    "medium": 153,
-    "hard": 48
-  }
+  "leetcodeHandle": "SuryaNesanuru"
 }

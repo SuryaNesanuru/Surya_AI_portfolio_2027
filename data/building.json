@@ -1,16 +1,3 @@
 {
-  "building": [
-    {
-      "name": "SplitFast",
-      "description": "Expense splitter with optimal debt settlement (bitmask DP for ≤14 members, greedy two-heap beyond), integer-paise maths, Razorpay + UPI settlement with idempotent webhooks, and live balances via Postgres LISTEN/NOTIFY. Code complete; deployment pending.",
-      "stack": [
-        "FastAPI",
-        "PostgreSQL",
-        "Razorpay",
-        "React PWA"
-      ],
-      "repo": "https://github.com/sarvesh-raam/splitfast",
-      "visible": true
-    }
-  ]
+  "building": []
 }

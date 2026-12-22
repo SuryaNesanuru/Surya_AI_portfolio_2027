@@ -64,61 +64,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
     }, { passive: true });
 
-    // AJAX Form submission
+    // Contact form -> open pre-filled email draft directly to Surya
     const quickForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
 
     if (quickForm) {
-        quickForm.addEventListener('submit', async function (e) {
+        quickForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const btn = this.querySelector('.btn-submit');
+            const nameVal = (document.getElementById('name')?.value || '').trim();
+            const emailVal = (document.getElementById('email')?.value || '').trim();
+            const msgVal = (document.getElementById('message')?.value || '').trim();
+            const subject = encodeURIComponent(`Portfolio Inquiry from ${nameVal || 'Visitor'}`);
+            const body = encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\n\n${msgVal}`);
+            window.location.href = `mailto:suryavaraprasad.dev@gmail.com?subject=${subject}&body=${body}`;
 
-            // Loading state
-            btn.classList.add('sending');
+            btn.classList.add('sent');
             const originalText = btn.querySelector('.btn-content').textContent;
-            btn.querySelector('.btn-content').textContent = 'Sending...';
-            btn.style.pointerEvents = 'none';
-            formStatus.className = 'form-status';
-            formStatus.textContent = '';
+            btn.querySelector('.btn-content').textContent = 'Draft Opened ✓';
+            formStatus.textContent = 'Opening your email client to send to suryavaraprasad.dev@gmail.com.';
+            formStatus.className = 'form-status success';
+            quickForm.reset();
 
-            const formData = new FormData(this);
-
-            try {
-                const response = await fetch(this.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                });
-
-                if (response.ok) {
-                    btn.classList.remove('sending');
-                    btn.classList.add('sent');
-                    btn.querySelector('.btn-content').textContent = 'Message Sent! ✓';
-                    formStatus.textContent = 'I will get back to you soon.';
-                    formStatus.classList.add('success');
-                    quickForm.reset();
-
-                    // Reset button after 3.5 seconds
-                    setTimeout(() => {
-                        btn.classList.remove('sent');
-                        btn.querySelector('.btn-content').textContent = originalText;
-                        btn.style.pointerEvents = 'auto';
-                    }, 3500);
-                } else {
-                    btn.classList.remove('sending');
-                    const data = await response.json();
-                    formStatus.textContent = data.errors ? data.errors.map(error => error.message).join(", ") : 'Oops! There was a problem.';
-                    formStatus.classList.add('error');
-                    btn.querySelector('.btn-content').textContent = originalText;
-                    btn.style.pointerEvents = 'auto';
-                }
-            } catch (error) {
-                btn.classList.remove('sending');
-                formStatus.textContent = 'Oops! Problem connecting to server.';
-                formStatus.classList.add('error');
+            setTimeout(() => {
+                btn.classList.remove('sent');
                 btn.querySelector('.btn-content').textContent = originalText;
-                btn.style.pointerEvents = 'auto';
-            }
+            }, 3500);
         });
     }
 
@@ -148,6 +119,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderContent(content);
     initCertViewer();
     initAssistant(content.profile);
+    initLocalResumeAgent(content);
 
     initTypingAnimation();
     initHeroTyping(content.profile && content.profile.typing);
@@ -364,6 +336,12 @@ const PROJECT_THEMES = {
 const CERT_LOGOS = {
     cisco: '<svg viewBox="0 0 40 24" fill="#00BCEB" width="36" height="22" aria-hidden="true"><rect x="2" y="10" width="3" height="12" rx="1.5"/><rect x="8" y="4" width="3" height="18" rx="1.5"/><rect x="14" y="8" width="3" height="14" rx="1.5"/><rect x="20" y="2" width="3" height="20" rx="1.5"/><rect x="26" y="8" width="3" height="14" rx="1.5"/><rect x="32" y="4" width="3" height="18" rx="1.5"/></svg>',
     isc2: '<svg viewBox="0 0 24 24" fill="#00A887" width="32" height="32" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>',
+    aws: '<span style="font-family:Poppins,sans-serif;font-weight:800;font-size:0.95rem;color:#232F3E;letter-spacing:-0.02em;">AWS</span>',
+    ibm: '<span style="font-family:Poppins,sans-serif;font-weight:800;font-size:0.95rem;color:#0F62FE;letter-spacing:0.04em;">IBM</span>',
+    anthropic: '<span style="font-family:Poppins,sans-serif;font-weight:800;font-size:1.1rem;color:#D97757;">A\\</span>',
+    dlai: '<span style="font-family:Fira Code,monospace;font-weight:700;font-size:0.85rem;color:#E11D48;">DL.AI</span>',
+    hf: '<span style="font-family:Fira Code,monospace;font-weight:800;font-size:0.95rem;color:#B45309;">HF</span>',
+    meta: '<span style="font-family:Poppins,sans-serif;font-weight:800;font-size:0.88rem;color:#0668E1;">Meta</span>',
 };
 
 const ICON_EXTERNAL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
@@ -459,8 +437,8 @@ function renderExperienceCard(e) {
     const end = parseYearMonth(e.end);
     const now = new Date();
     const until = end || { year: now.getFullYear(), month: now.getMonth() + 1 };
-    const months = start ? Math.max(1, (until.year - start.year) * 12 + (until.month - start.month)) : null;
-    const ongoing = !end;
+    const ongoing = typeof e.ongoing === 'boolean' ? e.ongoing : !end;
+    const months = e.periodText ? null : (start ? Math.max(1, (until.year - start.year) * 12 + (until.month - start.month)) : null);
     const companyUrl = safeUrl(e.companyUrl);
     const locationUrl = safeUrl(e.locationUrl);
     const logo = safeUrl(e.logo);
@@ -505,11 +483,13 @@ function renderExperienceCard(e) {
             </div>
             <div class="exp-card-body">
                 <div class="exp-stats">
-                    ${stat(formatYearMonth(start), 'Start')}
+                    ${e.periodText
+                        ? `${stat(e.periodText, 'Period')}<div class="exp-stat-divider"></div>${stat(ongoing ? 'Active' : 'Completed', 'Status')}`
+                        : `${stat(formatYearMonth(start), 'Start')}
                     <div class="exp-stat-divider"></div>
                     ${ongoing ? stat('Present', 'Status') : stat(formatYearMonth(end), 'End')}
                     <div class="exp-stat-divider"></div>
-                    ${stat(months == null ? '–' : `${months}${ongoing ? '+' : ''}`, 'Months')}
+                    ${stat(months == null ? '–' : `${months}${ongoing ? '+' : ''}`, 'Months')}`}
                 </div>
                 <ul class="exp-bullets">${(e.bullets || []).filter(Boolean).map(b => `<li>${richText(b)}</li>`).join('')}</ul>
                 ${chips(e.tags, 'exp-tags')}${bottom}
@@ -570,9 +550,9 @@ const ACH_KINDS = ['winner', 'finalist', 'record', 'role', 'participant'];
 
 // Achievements are grouped by type, in this order
 const ACH_GROUPS = [
-    { name: 'results', title: 'Top results', kinds: ['winner', 'finalist', 'record'] },
-    { name: 'leadership', title: 'Leadership', kinds: ['role'] },
-    { name: 'hackathons', title: 'Hackathons', kinds: ['participant'] },
+    { name: 'results', title: 'Production Impact', kinds: ['winner', 'finalist', 'record'] },
+    { name: 'leadership', title: 'Mentorship & Profiles', kinds: ['role'] },
+    { name: 'hackathons', title: 'Highlights', kinds: ['participant'] },
 ];
 
 // The paper "sheet" at the top of a card: the certificate itself, a live number, or a quiet placeholder
@@ -599,7 +579,7 @@ function achievementMedia(a, kind, title, content) {
             ? `<span class="ach-bar" aria-hidden="true">${['easy', 'medium', 'hard']
                 .map(level => `<span class="ach-bar-${level}" style="flex-grow:${Number(lc[level]) || 0}"></span>`).join('')}</span>`
             : '';
-        const [, number, rest] = title.match(/^([\d.,+]+)\s+(.*)$/) || [null, title, ''];
+        const [, number, rest] = title.match(/^([\d.,+%]+)\s+(.*)$/) || [null, title, ''];
         return `
             <div class="ach-desk ach-desk--stat">
                 <span class="ach-stat">${escapeHTML(number)}</span>
@@ -689,10 +669,9 @@ function renderProfileCard(profile, content) {
     const lines = [
         key('name') + str(profile.name) + comma,
         key('role') + str(profile.role) + comma,
-        key('degree') + str(profile.cardDegree || 'B.Tech AI (SRM) + BS DS (IITM)') + comma,
-        key('gpa') + num(profile.cgpa) + comma,
-        key('internships') + num(listOf(content.experience, 'experience').length) + comma,
-        key('projects') + num(listOf(content.projects, 'projects').length) + comma,
+        key('location') + str(profile.location || 'Bengaluru, India') + comma,
+        key('experience') + str(profile.experienceYears ? `${profile.experienceYears} years` : '5.2+ years') + comma,
+        key('education') + str(profile.cardDegree || 'B.Tech CE · JNTU Anantapur') + comma,
         key('skills') + '<span class="code-bracket">[</span>',
         ...skills.map((s, i) => ({ indent: true, html: str(s) + (i < skills.length - 1 ? comma : '') })),
         '<span class="code-bracket">]</span>' + comma,
@@ -729,10 +708,14 @@ function renderContent(content) {
     renderAchievements(content);
     renderInto('building-list', content.building ? listOf(content.building, 'building') : null, renderBuildingCard, 'Projects could not be loaded.');
 
-    // Hide "More Projects" entirely when nothing is listed there
+    // Hide "More Projects" and "Currently Building" when empty
     const more = document.getElementById('more-projects-list');
-    if (more && projects && !projects.some(p => !p.featured)) {
+    if (more && (!projects || !projects.some(p => !p.featured))) {
         more.closest('section').hidden = true;
+    }
+    const buildingEl = document.getElementById('building-list');
+    if (buildingEl && (!content.building || !listOf(content.building, 'building').length)) {
+        buildingEl.closest('section').hidden = true;
     }
 }
 
@@ -1161,7 +1144,7 @@ function initAssistant(profile) {
             const isEmail = !match[0].startsWith('http');
             a.href = isEmail ? `mailto:${match[0]}` : match[0];
             if (!isEmail) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-            // Show "github.com/sarvesh-raam/calldojo", not the full address with tracking bits
+            // Show "github.com/user/repo", not the full address with tracking bits
             const short = match[0].replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, '');
             a.textContent = isEmail || short.length <= 36 ? (isEmail ? match[0] : short) : `${short.slice(0, 33)}…`;
             if (!isEmail) a.title = match[0];
@@ -1202,17 +1185,17 @@ function initAssistant(profile) {
         return el;
     };
 
-    // "→ message sarvesh about this": jump to the contact form with the question already written
+    // "→ message surya about this": jump to the contact form with the question already written
     const handoffButton = question => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'term-cmd';
-        button.textContent = '→ message sarvesh about this';
+        button.textContent = '→ message surya about this';
         button.addEventListener('click', () => {
             const name = document.getElementById('name');
             const message = document.getElementById('message');
             if (message && !message.value.trim()) {
-                message.value = `Hi Sarvesh, I asked the assistant on your portfolio: "${question}"\n\n`;
+                message.value = `Hi Surya, I asked the assistant on your portfolio: "${question}"\n\n`;
             }
             document.getElementById('contact')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
             const target = name && !name.value.trim() ? name : message;
@@ -1341,6 +1324,302 @@ function initAssistant(profile) {
 }
 
 // ===================================
+// Floating Bottom-Right Local AI Agent (Client-Side Hybrid RAG)
+// ===================================
+function initLocalResumeAgent(content) {
+    const fab = document.getElementById('surya-agent-fab');
+    const panel = document.getElementById('surya-agent-panel');
+    const closeBtn = document.getElementById('agent-close-btn');
+    const clearBtn = document.getElementById('agent-clear-btn');
+    const messagesEl = document.getElementById('agent-messages');
+    const chipsEl = document.getElementById('agent-chips');
+    const form = document.getElementById('agent-form');
+    const input = document.getElementById('agent-input');
+
+    if (!fab || !panel || !messagesEl || !form || !input || !window.SuryaLocalAgent) return;
+
+    // Scrape all rendered technical skills by category straight from the DOM
+    const domSkills = {};
+    document.querySelectorAll('#skills .skill-category').forEach(catEl => {
+        const title = catEl.querySelector('.category-title')?.textContent?.trim();
+        const items = Array.from(catEl.querySelectorAll('.skill-item span'))
+            .map(s => s.textContent.trim())
+            .filter(Boolean);
+        if (title && items.length) domSkills[title] = items;
+    });
+
+    const agent = window.SuryaLocalAgent.createAgent(content, domSkills);
+    let isOpen = false;
+    let isBusy = false;
+
+    const DEFAULT_CHIPS = [
+        'Summarize his experience',
+        "What's his GenAI & RAG stack?",
+        'HP DQ Governance Workbench',
+        'Show his 7 certifications',
+        'How to contact Surya?',
+    ];
+
+    const scrollBottom = () => {
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+    };
+
+    const appendInlineFormatted = (container, text) => {
+        const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*|https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]]|[\w.+-]+@[\w-]+\.[\w.-]*\w)/g;
+        let last = 0;
+        for (const m of text.matchAll(pattern)) {
+            if (m.index > last) container.append(text.slice(last, m.index));
+            const token = m[0];
+            if (token.startsWith('**') && token.endsWith('**')) {
+                const strong = document.createElement('strong');
+                strong.textContent = token.slice(2, -2);
+                container.append(strong);
+            } else if (token.startsWith('`') && token.endsWith('`')) {
+                const code = document.createElement('code');
+                code.textContent = token.slice(1, -1);
+                container.append(code);
+            } else if (token.startsWith('*') && token.endsWith('*')) {
+                const em = document.createElement('em');
+                em.textContent = token.slice(1, -1);
+                container.append(em);
+            } else if (token.startsWith('http')) {
+                const a = document.createElement('a');
+                a.href = token;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.textContent = token.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+                container.append(a);
+            } else if (token.includes('@')) {
+                const a = document.createElement('a');
+                a.href = `mailto:${token}`;
+                a.textContent = token;
+                container.append(a);
+            } else {
+                container.append(token);
+            }
+            last = m.index + token.length;
+        }
+        if (last < text.length) container.append(text.slice(last));
+    };
+
+    const renderMarkdownNodes = (text) => {
+        const frag = document.createDocumentFragment();
+        const blocks = String(text || '').split(/\n{2,}/);
+        blocks.forEach(block => {
+            const lines = block.split('\n').filter(Boolean);
+            const allBullets = lines.length > 0 && lines.every(l => /^(\-|\*|\d+\.)\s+/.test(l.trim()));
+            if (allBullets) {
+                const ul = document.createElement('ul');
+                lines.forEach(line => {
+                    const li = document.createElement('li');
+                    appendInlineFormatted(li, line.trim().replace(/^(\-|\*|\d+\.)\s+/, ''));
+                    ul.append(li);
+                });
+                frag.append(ul);
+            } else {
+                lines.forEach((line, idx) => {
+                    if (/^(\-|\*|\d+\.)\s+/.test(line.trim())) {
+                        const ul = document.createElement('ul');
+                        const li = document.createElement('li');
+                        appendInlineFormatted(li, line.trim().replace(/^(\-|\*|\d+\.)\s+/, ''));
+                        ul.append(li);
+                        frag.append(ul);
+                    } else {
+                        const p = document.createElement('p');
+                        appendInlineFormatted(p, line);
+                        frag.append(p);
+                    }
+                    if (idx < lines.length - 1) { /* block spacing handled by CSS */ }
+                });
+            }
+        });
+        return frag;
+    };
+
+    const renderChips = (list) => {
+        if (!chipsEl) return;
+        chipsEl.replaceChildren();
+        (list || []).slice(0, 4).forEach(label => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'agent-chip';
+            btn.textContent = label;
+            btn.addEventListener('click', () => handleAsk(label));
+            chipsEl.append(btn);
+        });
+    };
+
+    const addUserMessage = (text) => {
+        const row = document.createElement('div');
+        row.className = 'agent-msg agent-msg--user';
+        const bubble = document.createElement('div');
+        bubble.className = 'agent-bubble agent-bubble--user';
+        bubble.textContent = text;
+        row.append(bubble);
+        messagesEl.append(row);
+        scrollBottom();
+    };
+
+    const buildSourcesRow = (sources) => {
+        if (!sources || !sources.length) return null;
+        const wrap = document.createElement('div');
+        wrap.className = 'agent-sources';
+        sources.forEach(s => {
+            const a = document.createElement('a');
+            a.className = 'agent-source-pill';
+            a.href = s.anchor;
+            a.textContent = `${s.label} ↗`;
+            if (s.anchor.startsWith('#')) {
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(s.anchor);
+                    if (target) {
+                        const navH = document.querySelector('.navbar')?.offsetHeight || 70;
+                        window.scrollTo({
+                            top: target.getBoundingClientRect().top + window.pageYOffset - navH,
+                            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                        });
+                    }
+                    if (window.innerWidth <= 640) setOpen(false);
+                });
+            }
+            wrap.append(a);
+        });
+        return wrap;
+    };
+
+    const buildTraceWidget = (trace, rawAnswer) => {
+        if (!trace) return null;
+        const footer = document.createElement('div');
+        footer.className = 'agent-meta-row';
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'agent-trace-toggle';
+        const srcCount = (trace.retrieved || []).length;
+        toggle.textContent = `Trace · ${trace.intent} · ${srcCount} src · ${trace.latencyMs}ms`;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'agent-copy-btn';
+        copyBtn.title = 'Copy answer';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard?.writeText(rawAnswer.replace(/\*\*/g, '')).then(() => {
+                copyBtn.textContent = 'Copied';
+                setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+            }).catch(() => {});
+        });
+
+        footer.append(toggle, copyBtn);
+
+        const drawer = document.createElement('div');
+        drawer.className = 'agent-trace-drawer';
+        drawer.hidden = true;
+        if (srcCount) {
+            trace.retrieved.forEach(item => {
+                const line = document.createElement('div');
+                line.className = 'agent-trace-item';
+                line.textContent = `[${item.score}] ${item.section} — ${item.title}`;
+                drawer.append(line);
+            });
+        } else {
+            const line = document.createElement('div');
+            line.className = 'agent-trace-item';
+            line.textContent = `Indexed ${trace.chunksIndexed || 0} chunks · Direct intent routing`;
+            drawer.append(line);
+        }
+
+        toggle.addEventListener('click', () => {
+            drawer.hidden = !drawer.hidden;
+            toggle.classList.toggle('is-open', !drawer.hidden);
+            scrollBottom();
+        });
+
+        const wrap = document.createElement('div');
+        wrap.append(footer, drawer);
+        return wrap;
+    };
+
+    const addWelcomeMessage = () => {
+        messagesEl.replaceChildren();
+        const row = document.createElement('div');
+        row.className = 'agent-msg agent-msg--bot';
+        const bubble = document.createElement('div');
+        bubble.className = 'agent-bubble agent-bubble--bot';
+        bubble.append(renderMarkdownNodes(
+            `Hi! I'm **Surya's Local AI Agent** (${agent.kb.docs.length} indexed resume chunks, **${agent.kb.totalSkills} skills**).\n\nAsk me anything about his **experience at HP, Caterpillar & TCS**, **RAG / LangGraph architecture**, **projects**, **7 certifications**, or **contact details**.`
+        ));
+        row.append(bubble);
+        messagesEl.append(row);
+        renderChips(DEFAULT_CHIPS);
+        scrollBottom();
+    };
+
+    const handleAsk = (rawText) => {
+        const text = String(rawText || '').trim();
+        if (!text || isBusy) return;
+        isBusy = true;
+        input.value = '';
+        addUserMessage(text);
+
+        // Typing indicator
+        const row = document.createElement('div');
+        row.className = 'agent-msg agent-msg--bot';
+        const bubble = document.createElement('div');
+        bubble.className = 'agent-bubble agent-bubble--bot';
+        const typing = document.createElement('div');
+        typing.className = 'agent-typing';
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        bubble.append(typing);
+        row.append(bubble);
+        messagesEl.append(row);
+        scrollBottom();
+
+        const res = agent.ask(text);
+        const delay = prefersReducedMotion ? 0 : 280;
+
+        setTimeout(() => {
+            bubble.replaceChildren(renderMarkdownNodes(res.answer));
+            const srcRow = buildSourcesRow(res.sources);
+            if (srcRow) bubble.append(srcRow);
+            const traceEl = buildTraceWidget(res.trace, res.answer);
+            if (traceEl) bubble.append(traceEl);
+            renderChips(res.followUps && res.followUps.length ? res.followUps : DEFAULT_CHIPS);
+            isBusy = false;
+            scrollBottom();
+        }, delay);
+    };
+
+    const setOpen = (open) => {
+        isOpen = open;
+        panel.hidden = !open;
+        fab.setAttribute('aria-expanded', String(open));
+        fab.classList.toggle('is-open', open);
+        if (open) {
+            setTimeout(() => input.focus({ preventScroll: true }), 120);
+            scrollBottom();
+        }
+    };
+
+    addWelcomeMessage();
+
+    fab.addEventListener('click', () => setOpen(!isOpen));
+    closeBtn?.addEventListener('click', () => setOpen(false));
+    clearBtn?.addEventListener('click', () => {
+        agent.reset();
+        addWelcomeMessage();
+    });
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleAsk(input.value);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) setOpen(false);
+    });
+}
+
+// ===================================
 // Scroll Reveal Animations
 // ===================================
 function initScrollReveal() {
@@ -1402,8 +1681,10 @@ function initCard3DTilt() {
 function initHeroStatsCounter(content) {
     const lc = leetcodeNumbers(content);
     const targets = {
+        role: content.experience ? listOf(content.experience, 'experience').length : null,
         internship: content.experience ? listOf(content.experience, 'experience').length : null,
         project: content.projects ? listOf(content.projects, 'projects').length : null,
+        cert: content.certifications ? listOf(content.certifications, 'certifications').length : null,
         leetcode: lc ? lc.total : null,
     };
 
