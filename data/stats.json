@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-22T18:07:00.000Z",
+  "updatedAt": "2026-12-22T23:10:40.664Z",
   "leetcode": {
-    "total": 0,
-    "easy": 0,
-    "medium": 0,
-    "hard": 0,
-    "ranking": 0
+    "total": 304,
+    "easy": 87,
+    "medium": 165,
+    "hard": 52,
+    "ranking": 521726
   },
   "github": {
-    "publicRepos": 0,
-    "followers": 0
+    "publicRepos": 22,
+    "followers": 10
   }
 }
