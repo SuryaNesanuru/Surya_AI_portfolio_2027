@@ -1,62 +1,81 @@
-# Sarvesh Raam - Portfolio Website
+# Surya Vara Prasad N — Portfolio Website
 
-Live: https://sarvesh-raam.github.io/portfolio/
+**Full-Stack AI Engineer | Gen & Agentic AI, Python, React.js**  
+Bengaluru, India · [LinkedIn](https://www.linkedin.com/in/surya-nesanuru/) · [GitHub](https://github.com/SuryaNesanuru) · [LeetCode](https://leetcode.com/u/SuryaNesanuru/) · [suryavaraprasad.dev@gmail.com](mailto:suryavaraprasad.dev@gmail.com)
 
-A minimal portfolio showcasing AI engineering work. Plain HTML, CSS and JavaScript on GitHub Pages; no build step.
+Live (once GitHub Pages is enabled): `https://suryanesanuru.github.io/Surya_AI_portfolio_2027/`
+
+A minimal, responsive portfolio showcasing **5.2+ years** of Generative AI, enterprise RAG, agentic workflow, and full-stack engineering work across **HP Inc**, **Caterpillar**, **Bed Bath & Beyond (TCS)**, and **Advanced Infoscan**. Built with plain HTML, CSS, and JavaScript—no build step required—and includes a **browser-native Local AI Resume Agent** and a **printable HTML resume**.
 
 ---
 
-## How the content works
+## Key Features
 
-All editable content lives in `data/` as JSON. The page (`script.js`) loads these files and builds each section, so changing a value there changes the site.
+- **58 Technical Skills** organized across 6 domains: Generative AI & LLMs, Programming Languages, Frontend Development, Backend & API Development, Vector Databases & Search, and Cloud, DevOps & Tools.
+- **Built-in Local AI Resume Agent (`assistant/local-agent.js`)**: Floating **"Ask Surya AI"** widget at the bottom-right of the UI running a 100% client-side **Hybrid RAG pipeline** (zero API keys, works offline / on GitHub Pages):
+  - Indexes live `data/*.json` files and all rendered skills from the `#skills` DOM.
+  - Combines **BM25-lite** scoring, bigram matching, title/entity boosts, and domain synonym expansion.
+  - Supports multi-turn follow-up context (e.g., asking about HP DQ Governance, then *"What metrics did it achieve?"*).
+  - Enforces anti-hallucination guardrails (never fabricates private or out-of-scope details).
+  - Includes a collapsible **Agent Trace** drawer (intent, retrieved chunks, latency), clickable source-section pills, copy button, and dynamic follow-up chips.
+- **Printable Resume (`resume.html`)**: Clean single-page resume linked from **View / Save Resume** with a **Print / Save as PDF** button.
+- **Light & Dark Themes**: System-aware theme switcher with liquid-glass navigation pills and mobile floating tab bar.
+- **Custom Brand Assets**: Real profile headshot and company logos (HP, Caterpillar, TCS, Infoscan Solutions).
+
+---
+
+## How the Content Works
+
+Editable content lives in `data/` as JSON. `script.js` fetches these files on load and renders each section dynamically:
 
 | File | What it controls |
-|---|---|
-| `data/profile.json` | CGPA, education, About text, hero "I build …" phrases, profile card |
-| `data/projects.json` | All projects. `featured: true` = big card in **Projects**; `false` = row in **More Projects**; `visible: false` = hidden |
-| `data/experience.json` | Internships. Months are calculated from `start` / `end` (empty `end` = current role) |
-| `data/certifications.json` | Certification cards |
-| `data/achievements.json` | Achievements timeline. `{{leetcode.total}}`, `{{leetcode.medium}}` etc. insert live numbers |
-| `data/building.json` | Currently Building cards |
-| `data/stats.json` | **Generated** — live LeetCode and GitHub numbers. Don't edit by hand |
+| --- | --- |
+| `data/profile.json` | Name, role, location, experience years, education, About summary, hero typing phrases, profile card skills, contact links |
+| `data/experience.json` | Work history with company logos, dates (`periodText` or `start`/`end`), `ongoing` flag, highlights, and tech tags |
+| `data/projects.json` | Enterprise and personal AI projects (`featured: true` shows in **Projects**; `visible: false` hides an entry) |
+| `data/certifications.json` | All 7 certifications with issuer, exam codes, tags, and themed card styling |
+| `data/achievements.json` | Production impact metrics and mentorship highlights |
+| `data/building.json` | Optional **Currently Building** cards (section auto-hides when empty) |
+| `data/stats.json` | Optional GitHub / LeetCode stats file |
 
-Hero numbers are derived: internships = visible experience entries, projects = visible projects, LeetCode = `stats.json`.
+---
 
-## Editing from the browser (admin page)
+## Running Locally
 
-Open **https://sarvesh-raam.github.io/portfolio/admin/** (works on a phone too).
-
-1. One-time: create a GitHub token at *GitHub → Settings → Developer settings → Fine-grained tokens*.
-   Repository access: **only `sarvesh-raam/portfolio`**. Permissions: **Contents → Read and write**.
-2. On the admin page choose **Sign In Using Access Token** and paste it.
-3. Edit, then **Save**. Each save is a commit to `main`; GitHub Pages republishes in about a minute.
-
-The admin page is [Sveltia CMS](https://github.com/sveltia/sveltia-cms); its forms are defined in `admin/config.yml`.
-
-## Live stats
-
-`.github/workflows/update-stats.yml` runs `scripts/update-stats.mjs` every 6 hours. It reads your LeetCode and GitHub numbers server-side, writes `data/stats.json` only if something changed, commits it, and asks Pages to rebuild.
-For an instant refresh: *Actions → Update live stats → Run workflow*.
-
-## Running locally
-
-The page fetches `data/*.json`, so open it through a local server (not by double-clicking the file):
+Because the site fetches `data/*.json`, serve it over HTTP rather than opening `index.html` directly:
 
 ```bash
-python -m http.server 3000
+python -m http.server 4173
 ```
 
-Then visit `http://localhost:3000`.
+Then visit `http://localhost:4173`.
 
-## Repository structure
+---
+
+## Publishing on GitHub Pages
+
+1. Push the repository to `https://github.com/SuryaNesanuru/Surya_AI_portfolio_2027`.
+2. Open **Settings → Pages** in the GitHub repo.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, and click **Save**.
+4. Your site will be live at `https://suryanesanuru.github.io/Surya_AI_portfolio_2027/` in about a minute.
+
+> **Note:** If you plan to use the optional browser CMS (`admin/config.yml`) or the live-stats GitHub Action (`.github/workflows/update-stats.yml`), update `repo`, `site_url`, and handles inside those files to point to `SuryaNesanuru/Surya_AI_portfolio_2027` and `SuryaNesanuru` first.
+
+---
+
+## Repository Structure
 
 ```text
-portfolio/
-├── index.html                       # Page structure; sections are filled from data/
-├── style.css                        # Design tokens and styles
-├── script.js                        # Loads data/, renders sections, animations
-├── data/                            # Editable content (JSON)
-├── admin/                           # Browser admin page (Sveltia CMS) + config.yml
-├── scripts/update-stats.mjs         # Fetches live LeetCode/GitHub numbers
+Surya_AI_portfolio_2027/
+├── index.html                        # Main page, 58 skills, and floating AI agent UI
+├── resume.html                       # Standalone printable resume (Save as PDF)
+├── style.css                         # Light/dark design system, brand themes, agent widget styles
+├── script.js                         # Data loader, dynamic rendering, agent UI wiring, animations
+├── assistant/
+│   └── local-agent.js                # Browser-native Hybrid RAG AI Resume Agent
+├── data/                             # Editable JSON content (profile, experience, projects, certs, etc.)
+├── assets/                           # Profile photo, company logos (HP, CAT, TCS, Infoscan), favicon
+├── admin/                            # Optional Sveltia CMS config (update repo URL before use)
+├── scripts/update-stats.mjs          # Optional LeetCode/GitHub stats updater script
 └── .github/workflows/update-stats.yml
 ```
